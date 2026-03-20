@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فرقة الياسات</title>
+    <meta
+      name="description"
+      content="الموقع الرسمي لفرقة الياسات للعروض التراثية الإماراتية والفعاليات الوطنية والخاصة."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#hero" aria-label="فرقة الياسات">
+          <img src="./logo.svg" alt="فرقة الياسات" class="brand__logo" />
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="فتح القائمة"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+          <a href="#hero">الرئيسية</a>
+          <a href="#identity">الهوية الفنية</a>
+          <a href="#performances">أنواع العروض</a>
+          <a href="#gallery">الأعمال</a>
+          <a href="#services">الخدمات</a>
+          <a href="#about">عن الفرقة</a>
+          <a href="#blog">المدونة</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a href="#contact">تواصل معنا</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="hero">
+          <div class="hero__media">
+            <video
+              class="hero__video"
+              src="https://alayyala.sih.gov.ae/storage/post/N5MJHdkjA9I3sspEvwTFozDt9F91WskX0DcyRXyR.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              poster="https://alayyala.sih.gov.ae/storage/post/dZSxRBaUUObVXaXjD9I6XvdlQjIg39HjRwidqjwT.jpg"
+            ></video>
+            <div class="hero__veil"></div>
+          </div>
+
+          <div class="hero__content">
+            <h1 class="visually-hidden">فرقة الياسات</h1>
+            <img src="./logo.svg" alt="فرقة الياسات" class="hero__logo" />
+            <div class="hero__details">
+              <p class="hero__copy">
+                فرقة تقدم الفنون الشعبية الإماراتية عبر الغناء الجماعي، الإيقاع
+                الحي، وحركة الأداء التي تستحضر روح البحر والبر والمجالس القديمة.
+              </p>
+
+              <div class="hero__actions">
+                <a class="button button--solid" href="#contact">احجز العرض</a>
+                <button
+                  class="button button--ghost"
+                  id="feature-video-open"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="feature-video-modal"
+                  aria-expanded="false"
+                >
+                  شاهد الفيديو
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="hero-sound-toggle is-muted"
+            id="hero-sound-toggle"
+            type="button"
+            aria-label="تشغيل الصوت"
+            aria-pressed="false"
+          >
+            <span class="hero-sound-toggle__icon hero-sound-toggle__icon--muted" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 9h4l5-4v14l-5-4H4z" />
+                <path d="M16 9l5 5" />
+                <path d="M21 9l-5 5" />
+              </svg>
+            </span>
+            <span class="hero-sound-toggle__icon hero-sound-toggle__icon--sound" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 9h4l5-4v14l-5-4H4z" />
+                <path d="M17 9.5a4.5 4.5 0 0 1 0 5" />
+                <path d="M19.5 7a8 8 0 0 1 0 10" />
+              </svg>
+            </span>
+          </button>
+        </section>
+
+        <div class="hero-modal" id="feature-video-modal" hidden aria-hidden="true">
+          <div class="hero-modal__scrim" data-feature-video-close></div>
+          <div
+            class="hero-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feature-video-title"
+          >
+            <button
+              class="hero-modal__close"
+              type="button"
+              data-feature-video-close
+              aria-label="إغلاق الفيديو"
+            >
+              ×
+            </button>
+            <h2 class="visually-hidden" id="feature-video-title">فيديو العرض الرئيسي</h2>
+            <video
+              class="hero-modal__player"
+              id="feature-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              poster="https://alayyala.sih.gov.ae/storage/post/dZSxRBaUUObVXaXjD9I6XvdlQjIg39HjRwidqjwT.jpg"
+            >
+              <source
+                src="https://alayyala.sih.gov.ae/storage/post/N5MJHdkjA9I3sspEvwTFozDt9F91WskX0DcyRXyR.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </div>
+        </div>
+
+        <section class="section section--split" id="identity">
+          <div class="section__copy">
+            <span class="section__kicker">الهوية الفنية</span>
+            <h2 class="section__title">حضور يملأ المكان</h2>
+            <p>
+              تعتمد الفرقة على بناء مشهد أدائي متكامل: صف منتظم، إيقاع يدوي
+              واضح، ومقاطع إنشادية تتنقل بين الحماس والوقار. هذا التوازن يمنح
+              العرض قدرة على التكيّف مع المسارح المفتوحة، الساحات التراثية،
+              والفعاليات المؤسسية دون أن يفقد صدقه الشعبي.
+            </p>
+            <p>
+              كما تطور الفرقة تصوراً بصرياً يربط الزي الأبيض، حركة العصي،
+              والإيقاع، لتقديم تجربة معاصرة تحترم الذاكرة المحلية وتخاطب جمهور
+              اليوم.
+            </p>
+            <div class="section__actions">
+              <a class="button button--dark" href="#gallery">شاهد الأعمال</a>
+              <a class="button button--outline" href="#contact">تواصل معنا</a>
+            </div>
+          </div>
+
+          <aside class="feature-card">
+            <img
+              src="https://alayyala.sih.gov.ae/storage/post/O3pBAPNsTM3eAC5wVe6kdlETgDKTxwCQEFQ8Ohqx.jpg"
+              alt="أعضاء فرقة يؤدون العرض التراثي"
+            />
+            <div class="feature-card__overlay">
+              <span>LIVE RHYTHM</span>
+              <strong>صفٌ وصوتٌ وإيقاع</strong>
+              <p>تكوين بصري مستلهم من صف الأداء الجماعي وحركة العصي.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section section--performances" id="performances">
+          <div class="section-heading section-heading--services">
+            <div>
+              <h2 class="section__title">أنواع العروض</h2>
+            </div>
+            <p>
+              ثلاثة قوالب فنية رئيسية تعكس التنوع الغني للتراث الأدائي في دولة الإمارات.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-card__body">
+                <h3>العيالة</h3>
+                <p>تعبر عن الشجاعة والفروسية، تعتمد على صفين متقابلين وقصائد الفخر والإيقاع القوي.</p>
+              </div>
+            </article>
+
+            <article class="service-card service-card--dark">
+              <div class="service-card__body">
+                <h3>الحربية</h3>
+                <p>أداء حماسي لا يعتمد على الإيقاعات بل على الردح الصوتي وحركة البنادق أو العصي.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__body">
+                <h3>الهبان</h3>
+                <p>فن مبهج يعتمد على آلة الهبان (القربة) وإيقاعاته السريعة، يشتهر في الأفراح والاحتفالات العامة.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section--gallery" id="gallery">
+          <div class="gallery-layout">
+            <div class="gallery-intro">
+              <h2 class="section__title gallery-intro__title">المعرض</h2>
+              <p class="gallery-intro__copy">
+                مشاهد مختارة من الإيقاع، الصف، والتفاعل الحي.
+              </p>
+            </div>
+
+            <div class="gallery-tabs" role="tablist" aria-label="تبويبات المعرض">
+              <button
+                class="gallery-tab is-active"
+                type="button"
+                id="tab-videos"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-videos"
+                data-tab-target="panel-videos"
+              >
+                فيديوهات
+              </button>
+              <button
+                class="gallery-tab"
+                type="button"
+                id="tab-photos"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-photos"
+                data-tab-target="panel-photos"
+              >
+                صور
+              </button>
+              <button
+                class="gallery-tab"
+                type="button"
+                id="tab-music"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-music"
+                data-tab-target="panel-music"
+              >
+                أغاني
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="gallery-panel is-active"
+            id="panel-videos"
+            role="tabpanel"
+            aria-labelledby="tab-videos"
+          >
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="videos-track">
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=sqR9U-pgAsE"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو صف المهرجان على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/aaMf7fwtAwxfrdo2K7RMGvypxoeDzheiVFaRaqDE.jpg"
+                      alt="صف المهرجان"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">04</span>
+                      <h3>النشيد الجماعي</h3>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=DUUg9j4PY4g"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو إيقاع العصي على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/PFz3oyx1OnplacWnY3PIbdiiH2AjFehCau3oWZBU.jpg"
+                      alt="إيقاع العصي"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">03</span>
+                      <h3>الصوت الحي</h3>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=3fEi4As_3QI"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو صف واحد على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/dZSxRBaUUObVXaXjD9I6XvdlQjIg39HjRwidqjwT.jpg"
+                      alt="صف واحد"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">02</span>
+                      <h3>صف واحد</h3>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=0NlJkSze3s8"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو إيقاع البداية على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/p4AitcqDhYo5wWfik7JJ5QY12StVmM8mTE9QAbAm.jpg"
+                      alt="إيقاع البداية"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">01</span>
+                      <h3>إيقاع البداية</h3>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=3fEi4As_3QI"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو هدير الصف على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/PhNDjournFBBArQkssYL8N2uu3kYwg46bBAzzt3g.jpg"
+                      alt="هدير الصف"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">06</span>
+                      <h3>هدير الصف</h3>
+                    </div>
+                  </a>
+                </article>
+
+                <article class="gallery-item gallery-item--video">
+                  <a
+                    class="gallery-item__link"
+                    href="https://www.youtube.com/watch?v=0NlJkSze3s8"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="مشاهدة فيديو صوت البحر على يوتيوب"
+                  >
+                    <img
+                      src="https://alayyala.sih.gov.ae/storage/post/O3pBAPNsTM3eAC5wVe6kdlETgDKTxwCQEFQ8Ohqx.jpg"
+                      alt="صوت البحر"
+                    />
+                    <span class="gallery-item__badge">يوتيوب</span>
+                    <div class="gallery-item__overlay">
+                      <span class="gallery-item__index">05</span>
+                      <h3>صوت البحر</h3>
+                    </div>
+                  </a>
+                </article>
+              </div>
+            </div>
+
+            <div class="gallery-controls">
+              <div class="gallery-controls__line"></div>
+              <div class="gallery-controls__actions">
+                <a
+                  class="gallery-controls__more"
+                  href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D9%84%D8%A9+%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  عرض المزيد من المشاهد
+                </a>
+                <div class="gallery-controls__nav">
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-next="videos-track"
+                    aria-label="التالي"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-prev="videos-track"
+                    aria-label="السابق"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="gallery-panel"
+            id="panel-photos"
+            role="tabpanel"
+            aria-labelledby="tab-photos"
+            hidden
+          >
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="photos-track">
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/O3pBAPNsTM3eAC5wVe6kdlETgDKTxwCQEFQ8Ohqx.jpg"
+                    alt="تكوين بصري أثناء العرض"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">04</span>
+                    <h3>هدوء ما قبل اللحن</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/PFz3oyx1OnplacWnY3PIbdiiH2AjFehCau3oWZBU.jpg"
+                    alt="صورة من عرض حي"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">03</span>
+                    <h3>الصوت الجماعي</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/dZSxRBaUUObVXaXjD9I6XvdlQjIg39HjRwidqjwT.jpg"
+                    alt="مشهد إضافي من العرض"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">02</span>
+                    <h3>صف واحد</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/p4AitcqDhYo5wWfik7JJ5QY12StVmM8mTE9QAbAm.jpg"
+                    alt="مشهد إضافي من العرض"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">01</span>
+                    <h3>إيقاع البداية</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/aaMf7fwtAwxfrdo2K7RMGvypxoeDzheiVFaRaqDE.jpg"
+                    alt="مشهد من عرض فرقة الياسات"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">07</span>
+                    <h3>النشيد الختامي</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/6YPBMU4rSqdt0hv2CTsVrG8wpElJXuHXn9ykqnKX.jpg"
+                    alt="عازف طبول ضمن الفرقة"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">06</span>
+                    <h3>مشهد الوصول</h3>
+                  </div>
+                </article>
+
+                <article class="gallery-item">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/PhNDjournFBBArQkssYL8N2uu3kYwg46bBAzzt3g.jpg"
+                    alt="أداء بالعصي ضمن العرض"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">05</span>
+                    <h3>النبرة الأولى</h3>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="gallery-controls">
+              <div class="gallery-controls__line"></div>
+              <div class="gallery-controls__actions">
+                <a
+                  class="gallery-controls__more"
+                  href="https://alayyala.sih.gov.ae/en/gallery"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  عرض المزيد من المشاهد
+                </a>
+                <div class="gallery-controls__nav">
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-next="photos-track"
+                    aria-label="التالي"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-prev="photos-track"
+                    aria-label="السابق"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="gallery-panel"
+            id="panel-music"
+            role="tabpanel"
+            aria-labelledby="tab-music"
+            hidden
+          >
+            <div class="gallery-viewport">
+              <div class="gallery-track" id="music-track">
+                <article class="gallery-item gallery-item--audio">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/O3pBAPNsTM3eAC5wVe6kdlETgDKTxwCQEFQ8Ohqx.jpg"
+                    alt="إيقاع الطبول"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">01</span>
+                    <h3>إيقاع الطبول</h3>
+                    <button
+                      class="gallery-audio-button"
+                      type="button"
+                      data-audio-target="audio-track-1"
+                    >
+                      استمع الآن
+                    </button>
+                    <audio id="audio-track-1" preload="none">
+                      <source
+                        src="https://alayyala.sih.gov.ae/storage/post/N5MJHdkjA9I3sspEvwTFozDt9F91WskX0DcyRXyR.mp4"
+                        type="video/mp4"
+                      />
+                    </audio>
+                  </div>
+                </article>
+
+                <article class="gallery-item gallery-item--audio">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/6YPBMU4rSqdt0hv2CTsVrG8wpElJXuHXn9ykqnKX.jpg"
+                    alt="نبض الصف"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">02</span>
+                    <h3>نبض الصف</h3>
+                    <button
+                      class="gallery-audio-button"
+                      type="button"
+                      data-audio-target="audio-track-2"
+                    >
+                      استمع الآن
+                    </button>
+                    <audio id="audio-track-2" preload="none">
+                      <source
+                        src="https://alayyala.sih.gov.ae/storage/post/ub6dsELIjjKsHTv0fM5HQYvC8jCXLiKBSiyDv1VY.mp4"
+                        type="video/mp4"
+                      />
+                    </audio>
+                  </div>
+                </article>
+
+                <article class="gallery-item gallery-item--audio">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/PFz3oyx1OnplacWnY3PIbdiiH2AjFehCau3oWZBU.jpg"
+                    alt="مقدمة العرض"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">03</span>
+                    <h3>مقدمة العرض</h3>
+                    <button
+                      class="gallery-audio-button"
+                      type="button"
+                      data-audio-target="audio-track-3"
+                    >
+                      استمع الآن
+                    </button>
+                    <audio id="audio-track-3" preload="none">
+                      <source
+                        src="https://alayyala.sih.gov.ae/storage/post/N5MJHdkjA9I3sspEvwTFozDt9F91WskX0DcyRXyR.mp4"
+                        type="video/mp4"
+                      />
+                    </audio>
+                  </div>
+                </article>
+
+                <article class="gallery-item gallery-item--audio">
+                  <img
+                    src="https://alayyala.sih.gov.ae/storage/post/PhNDjournFBBArQkssYL8N2uu3kYwg46bBAzzt3g.jpg"
+                    alt="الصوت التراثي"
+                  />
+                  <div class="gallery-item__overlay">
+                    <span class="gallery-item__index">04</span>
+                    <h3>الصوت التراثي</h3>
+                    <button
+                      class="gallery-audio-button"
+                      type="button"
+                      data-audio-target="audio-track-4"
+                    >
+                      استمع الآن
+                    </button>
+                    <audio id="audio-track-4" preload="none">
+                      <source
+                        src="https://alayyala.sih.gov.ae/storage/post/ub6dsELIjjKsHTv0fM5HQYvC8jCXLiKBSiyDv1VY.mp4"
+                        type="video/mp4"
+                      />
+                    </audio>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="gallery-controls">
+              <div class="gallery-controls__line"></div>
+              <div class="gallery-controls__actions">
+                <span class="gallery-controls__more">عرض المزيد من المشاهد</span>
+                <div class="gallery-controls__nav">
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-next="music-track"
+                    aria-label="التالي"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button
+                    class="gallery-arrow"
+                    type="button"
+                    data-carousel-prev="music-track"
+                    aria-label="السابق"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--services" id="services">
+          <div class="section-heading section-heading--services">
+            <div>
+              <h2 class="section__title">الخدمات</h2>
+            </div>
+            <p>
+              حلول فنية تناسب المهرجانات الوطنية، حفلات الافتتاح، الفعاليات
+              المؤسسية، والاستقبالات الخاصة مع برنامج بصري وصوتي متكامل.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card service-card--dark">
+              <div class="service-card__image">
+                <span class="service-card__accent" aria-hidden="true"></span>
+                <img
+                  src="https://alayyala.sih.gov.ae/storage/post/dZSxRBaUUObVXaXjD9I6XvdlQjIg39HjRwidqjwT.jpg"
+                  alt="عرض حي لفرقة الياسات"
+                />
+              </div>
+              <div class="service-card__body">
+                <h3>العروض الحية</h3>
+                <p>
+                  برنامج أدائي كامل للمسرح والساحات المفتوحة يتضمن الصف الجماعي،
+                  الأهازيج، والإيقاع المباشر.
+                </p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__image">
+                <span class="service-card__accent" aria-hidden="true"></span>
+                <img
+                  src="https://alayyala.sih.gov.ae/storage/post/PFz3oyx1OnplacWnY3PIbdiiH2AjFehCau3oWZBU.jpg"
+                  alt="تفاصيل من العزف والإيقاع"
+                />
+              </div>
+              <div class="service-card__body">
+                <h3>الافتتاحات الرسمية</h3>
+                <p>
+                  تصميم فقرة افتتاحية مهيبة للمناسبات الوطنية والمؤسسية مع ترتيب
+                  المشهد والحركة والمدة الزمنية.
+                </p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__image">
+                <span class="service-card__accent" aria-hidden="true"></span>
+                <img
+                  src="https://alayyala.sih.gov.ae/storage/post/6YPBMU4rSqdt0hv2CTsVrG8wpElJXuHXn9ykqnKX.jpg"
+                  alt="صورة من عرض خاص"
+                />
+              </div>
+              <div class="service-card__body">
+                <h3>العروض الخاصة</h3>
+                <p>
+                  تنسيق فقرات مخصصة للأعراس والاستقبالات الثقافية مع مرونة في عدد
+                  المؤدين وطبيعة الفقرة.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section--about" id="about">
+          <div class="about-stats">
+            <span class="about-stats__eyebrow">EST. 2014</span>
+            <strong>27</strong>
+            <span>عضواً بين منشد وعازف</span>
+          </div>
+
+          <div class="about-copy">
+            <span class="section__kicker">عن الفرقة</span>
+            <h2 class="section__title">فرقة تراثية بقراءة معاصرة</h2>
+            <p>
+              تستمد فرقة الياسات اسمها من الجزر الإماراتية وما تحمله من ذاكرة
+              بحرية وصوت جماعي متوارث. تقدم الفرقة عروضاً تجمع بين الأهازيج
+              الشعبية، الإيقاعات التقليدية، وحركة الصف التي تمنح كل ظهورٍ على
+              المسرح حضوراً مهيباً ودفئاً إنسانياً قريباً من الجمهور.
+            </p>
+            <p>
+              يُصاغ البرنامج الفني بحسب المناسبة، من افتتاحيات المهرجانات
+              الوطنية إلى الاستقبالات الرسمية والاحتفالات الخاصة، مع اهتمام واضح
+              بالتفاصيل البصرية والزي الموحد والانسجام الإيقاعي.
+            </p>
+            <div class="section__actions">
+              <a class="button button--dark" href="#contact">اطلب الملف التعريفي</a>
+              <a class="button button--outline" href="#services">استعرض الخدمات</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--blog" id="blog">
+          <div class="section-heading">
+            <h2 class="section__title">المدونة</h2>
+            <p>مقالات ومواضيع حول التراث الإماراتي وفنون الأداء الشعبي.</p>
+          </div>
+          
+          <div class="gallery-viewport blog-viewport">
+            <div class="gallery-track blog-track" id="blog-track">
+              <article class="blog-card">
+                <div class="blog-card__image">
+                  <img src="https://alayyala.sih.gov.ae/storage/post/O3pBAPNsTM3eAC5wVe6kdlETgDKTxwCQEFQ8Ohqx.jpg" alt="فن العيالة الشعبي الإماراتي" />
+                </div>
+                <div class="blog-card__body">
+                  <span class="blog-card__tag">ثقافة وتراث</span>
+                  <h3 class="blog-card__title">ما هو فن العيالة؟</h3>
+                  <p class="blog-card__excerpt">العيالة فن شعبي إماراتي عريق يجسد معاني الشجاعة والبسالة والفروسية، يعتمد على الأداء الجماعي بقصائد حماسية.</p>
+                  <a href="#" class="blog-card__btn">اقرأ المزيد</a>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <div class="blog-card__image">
+                  <img src="./harbiya.png" alt="رجال إماراتيون يؤدون رقصة الحربية بالسيوف في الصحراء" />
+                </div>
+                <div class="blog-card__body">
+                  <span class="blog-card__tag">فنون أدائية</span>
+                  <h3 class="blog-card__title">تاريخ فن الحربية</h3>
+                  <p class="blog-card__excerpt">فن حماسي يعبر عن الفرحة والانتصار، ارتبط قديماً بالحرب وأصبح اليوم رمزاً في الفعاليات الوطنية والاحتفالات.</p>
+                  <a href="#" class="blog-card__btn">اقرأ المزيد</a>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <div class="blog-card__image">
+                  <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800&q=80" alt="آلة الهبان النفخية التقليدية" />
+                </div>
+                <div class="blog-card__body">
+                  <span class="blog-card__tag">موسيقى</span>
+                  <h3 class="blog-card__title">تعرف على آلة الهبان</h3>
+                  <p class="blog-card__excerpt">كيف تساهم هذه الآلة النفخية الفريدة في إضفاء طابع من البهجة والمرح في الأعراس الإماراتية والمناسبات السعيدة.</p>
+                  <a href="#" class="blog-card__btn">اقرأ المزيد</a>
+                </div>
+              </article>
+
+              <article class="blog-card">
+                <div class="blog-card__image">
+                  <img src="./rababa.png" alt="آلة الربابة العربية التقليدية في مجلس إماراتي" />
+                </div>
+                <div class="blog-card__body">
+                  <span class="blog-card__tag">موسيقى وتراث</span>
+                  <h3 class="blog-card__title">سحر أوتار الربابة</h3>
+                  <p class="blog-card__excerpt">تعرف على تاريخ آلة الربابة، الرفيق المخلص لأهل البادية، وكيف صاغت ألحانها قصص الصبر والفخر في قلب الصحراء.</p>
+                  <a href="#" class="blog-card__btn">اقرأ المزيد</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="blog-controls">
+            <div class="blog-controls__nav">
+              <button
+                class="gallery-arrow"
+                type="button"
+                data-carousel-next="blog-track"
+                aria-label="التالي"
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                class="gallery-arrow"
+                type="button"
+                data-carousel-prev="blog-track"
+                aria-label="السابق"
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--faq" id="faq">
+          <div class="section-heading section-heading--services">
+            <div>
+              <h2 class="section__title">الأسئلة الشائعة</h2>
+            </div>
+            <p>أبرز الاستفسارات حول طبيعة عروضنا والفنون التي نقدمها.</p>
+          </div>
+          
+          <div class="faq-container">
+            <details class="faq-accordion" name="faq">
+              <summary>ما هي المدة المعتادة للعرض؟</summary>
+              <div class="faq-accordion__content">
+                <p>تتراوح مدة العرض بين 15 إلى 30 دقيقة حسب طبيعة المناسبة، والاتفاق المسبق مع العميل.</p>
+              </div>
+            </details>
+            <details class="faq-accordion" name="faq" open>
+              <summary>كم عدد أفراد الفرقة؟</summary>
+              <div class="faq-accordion__content">
+                <p>يختلف العدد وفقاً لحجم الفعالية ومساحة المسرح، وغالباً ما يتراوح بين 20 إلى 30 مؤدياً.</p>
+              </div>
+            </details>
+            <details class="faq-accordion" name="faq">
+              <summary>هل تشاركون في عروض ومهرجانات دولية؟</summary>
+              <div class="faq-accordion__content">
+                <p>نعم، نعتز بتمثيل الفن الإماراتي والتراث المحلي في عدة محافل دولية وثقافية حول العالم.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section section--contact" id="contact">
+          <div class="contact-copy">
+            <span class="section__kicker section__kicker--light">تواصل للحجز</span>
+            <h2 class="section__title section__title--light">رتّب العرض القادم</h2>
+            <p>
+              للحجز السريع أو تنسيق عرض خاص، اختر التواصل عبر واتساب أو الاتصال
+              المباشر وسنرتب معك تفاصيل المناسبة خلال وقت قصير.
+            </p>
+            <div class="contact-actions">
+              <a class="button button--whatsapp" href="https://wa.me/971500000000">
+                واتساب مباشر
+              </a>
+              <a class="button button--ghost-light" href="tel:+97140000000">
+                اتصال مباشر
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <a class="contact-card" href="https://wa.me/971500000000">
+              <span class="contact-card__label">واتساب</span>
+              <strong dir="ltr">+971 50 000 0000</strong>
+            </a>
+            <a class="contact-card" href="tel:+97140000000">
+              <span class="contact-card__label">الهاتف</span>
+              <strong dir="ltr">+971 4 000 0000</strong>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer__copy">
+          <div>
+            <img src="./logo.svg" alt="فرقة الياسات" class="site-footer__logo" />
+            <p>
+              أداء تراثي إماراتي للمهرجانات والفعاليات والاحتفالات الخاصة مع
+              حضور بصري وصوتي متكامل.
+            </p>
+          </div>
+        </div>
+
+        <div class="site-footer__social-block">
+          <p class="site-footer__social-title">تابعونا على وسائل التواصل</p>
+          <div class="site-footer__social">
+            <a aria-label="Instagram" href="#">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect>
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </a>
+            <a aria-label="TikTok" href="#">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M14 4c.7 2 2 3.4 4 4.1v2.5c-1.4 0-2.7-.4-4-1.2v6.3a4.8 4.8 0 1 1-4.8-4.8c.3 0 .7 0 1 .1v2.6a2.3 2.3 0 1 0 1.3 2.1V4z"></path>
+              </svg>
+            </a>
+            <a aria-label="YouTube" href="#">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M21 8.5a2.6 2.6 0 0 0-1.8-1.8C17.6 6.2 12 6.2 12 6.2s-5.6 0-7.2.5A2.6 2.6 0 0 0 3 8.5a27 27 0 0 0-.4 3.5c0 1.2.1 2.4.4 3.5a2.6 2.6 0 0 0 1.8 1.8c1.6.5 7.2.5 7.2.5s5.6 0 7.2-.5a2.6 2.6 0 0 0 1.8-1.8c.3-1.1.4-2.3.4-3.5 0-1.2-.1-2.4-.4-3.5Z"></path>
+                <path d="m10 15.2 5-3.2-5-3.2z" fill="#0e0b0a" stroke="none"></path>
+              </svg>
+            </a>
+            <a aria-label="Snapchat" href="#">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                <path d="M12 4.5c2.4 0 4.2 1.9 4.2 4.3 0 .6-.1 1.1-.3 1.7.5.4 1.1.8 1.8 1 .4.1.6.4.6.7 0 .6-.6 1-1.3 1.2-.2 0-.3.2-.4.4-.5 1.4-1.7 2.3-3.2 2.6l-.2 1.1h-2.4l-.2-1.1c-1.5-.3-2.7-1.2-3.2-2.6-.1-.2-.2-.3-.4-.4-.7-.2-1.3-.6-1.3-1.2 0-.3.2-.6.6-.7.7-.2 1.3-.6 1.8-1-.2-.6-.3-1.1-.3-1.7C7.8 6.4 9.6 4.5 12 4.5Z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <span class="site-footer__meta">© 2026 فرقة الياسات · أبوظبي، الإمارات العربية المتحدة</span>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
